@@ -1,152 +1,143 @@
 "use client";
-import { useState, useEffect } from "react";
+
+import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 
-interface CarouselSlide {
-  letters: string[];
-  title: string;
-  description: string;
-  backgroundImage: string;
-}
+const slides = [
+  {
+    title: "Skill Assessment",
+    image: "Drivers License.jpg",
+    alt: "A driving licence",
+  },
+  {
+    title: "Quiz Excellence",
+    image: "Pick - Laptop.jpg",
+    alt: "A candidate standing out in a line of applicants",
+  },
+  {
+    title: "Learning Journey",
+    image: "Secure Center.jpg",
+    alt: "People wearing headsets at laptop workstations",
+  },
+  {
+    title: "Hiring Simplified",
+    image: "Skill Library.jpg",
+    alt: "A tested seal beside a stack of books and a graduation cap",
+    centered: true,
+  },
+];
+
+const arrowClass =
+  "grid h-11 w-11 place-items-center rounded-full bg-white text-[#00418d] shadow-md ring-1 ring-blue-100 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00418d] md:absolute md:top-1/2 md:-translate-y-1/2";
 
 export default function LetterCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
 
-  const slides: CarouselSlide[] = [
-    {
-      letters: ["S", "K", "I", "L", "L"],
-      title: "Skill Assessment",
-      description: "Evaluate your knowledge with our comprehensive skill tests",
-      backgroundImage: "/images/homepage/Carousel/Drivers License.jpg",
-    },
-    {
-      letters: ["Q", "U", "I", "Z"],
-      title: "Quiz Excellence",
-      description: "Interactive quizzes designed by industry experts",
-      backgroundImage: "/images/homepage/Carousel/Pick - Laptop.jpg",
-    },
-    {
-      letters: ["L", "E", "A", "R", "N"],
-      title: "Learning Journey",
-      description: "Continuous improvement through personalized feedback",
-      backgroundImage: "/images/homepage/Carousel/Secure Center.jpg",
-    },
-    {
-      letters: ["H", "I", "R", "E"],
-      title: "Hiring Simplified",
-      description: "Connect verified skills with the right opportunities",
-      backgroundImage: "/images/homepage/Carousel/Skill Library.jpg",
-    },
-  ];
-
-  const nextSlide = () => {
-    if (!isAnimating) {
-      setIsAnimating(true);
-      setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
-      setTimeout(() => setIsAnimating(false), 500);
-    }
-  };
-
-  const prevSlide = () => {
-    if (!isAnimating) {
-      setIsAnimating(true);
-      setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
-      setTimeout(() => setIsAnimating(false), 500);
-    }
-  };
+  function moveBy(step: number) {
+    setCurrentSlide((index) => (index + step + slides.length) % slides.length);
+  }
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      nextSlide();
-    }, 5000);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
 
-    return () => clearInterval(interval);
-  }, [currentSlide, isAnimating]);
+    function schedule() {
+      window.clearTimeout(timer);
+      if (!reducedMotion.matches && !document.hidden) {
+        timer = window.setTimeout(() => moveBy(1), 5000);
+      }
+    }
+
+    schedule();
+    reducedMotion.addEventListener("change", schedule);
+    document.addEventListener("visibilitychange", schedule);
+    return () => {
+      window.clearTimeout(timer);
+      reducedMotion.removeEventListener("change", schedule);
+      document.removeEventListener("visibilitychange", schedule);
+    };
+  }, [currentSlide]);
 
   return (
-    <div className="max-w-7xl mx-auto px-6">
-      <div className="relative overflow-hidden rounded-xl bg-white shadow-lg">
-        <div className="relative h-[300px] w-full">
-          {slides.map((slide, index) => (
-            <div
-              key={index}
-              className={`absolute inset-0 w-full h-full transition-all duration-500 ease-in-out ${
-                index === currentSlide
-                  ? "opacity-100 translate-x-0"
-                  : index < currentSlide
-                  ? "opacity-0 -translate-x-full"
-                  : "opacity-0 translate-x-full"
+    <section
+      aria-label="SkillKwiz banners"
+      aria-roledescription="carousel"
+      className="relative mx-auto max-w-[100rem] bg-white pt-4"
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          moveBy(event.key === "ArrowRight" ? 1 : -1);
+        }
+      }}
+    >
+      <div className="relative mx-4 h-[clamp(17rem,80vw,32rem)] md:mx-20 md:h-[clamp(21rem,min(64vw,100svh-10.5rem),54rem)]">
+        {slides.map((slide, index) => (
+          <div
+            key={slide.image}
+            aria-hidden={index !== currentSlide}
+            className={`absolute inset-0 flex flex-col motion-safe:transition-opacity motion-safe:duration-500 motion-safe:ease-in-out ${
+              index === currentSlide ? "opacity-100" : "pointer-events-none opacity-0"
+            }`}
+          >
+            <h2
+              className={`z-10 w-fit max-w-full bg-gradient-to-r from-[#00418d] via-[#335f92] to-[#946400] bg-clip-text text-[clamp(1.625rem,3vw,2.75rem)] font-extrabold leading-tight text-transparent md:absolute md:top-[6%] ${
+                slide.centered ? "self-center text-center" : "text-left"
               }`}
             >
-              {/* Background Image with Overlay */}
-              <div className="absolute inset-0 z-0">
-                <Image
-                  src={slide.backgroundImage || "/placeholder.svg"}
-                  alt={`${slide.title} background`}
-                  fill
-                  className="object-cover"
-                  priority={index === 0}
-                />
-                <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px]"></div>
-              </div>
-
-              <div className="flex flex-col h-full relative z-10">
-                {/* Letters row */}
-                <div className="flex justify-center items-center py-8 gap-4">
-                  {slide.letters.map((letter, letterIndex) => (
-                    <div
-                      key={letterIndex}
-                      className="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center bg-gradient-to-br from-[#00418d] to-[#0066cc] text-white text-3xl md:text-4xl font-bold rounded-lg shadow-md transform hover:scale-110 transition-transform"
-                    >
-                      {letter}
-                    </div>
-                  ))}
-                </div>
-
-                {/* Content */}
-                <div className="text-center px-6 py-4">
-                  <h3 className="text-2xl font-bold text-white mb-2">
-                    {slide.title}
-                  </h3>
-                  <p className="text-white/90">{slide.description}</p>
-                </div>
-              </div>
+              {slide.title}
+            </h2>
+            <div className="relative mt-3 flex-1 md:mt-0">
+              <Image
+                src={`/images/homepage/Carousel/${slide.image}`}
+                alt={slide.alt}
+                fill
+                sizes="(min-width: 1600px) 1440px, (min-width: 768px) calc(100vw - 10rem), calc(100vw - 2rem)"
+                className="object-contain"
+                priority={index === 0}
+                loading={index === 0 ? undefined : "eager"}
+              />
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
+      </div>
 
-        {/* Navigation buttons */}
+      <div className="flex items-center justify-center gap-4 py-2">
         <button
-          onClick={prevSlide}
-          className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-md z-10"
+          type="button"
+          onClick={() => moveBy(-1)}
+          className={`${arrowClass} md:left-5`}
           aria-label="Previous slide"
         >
-          <ChevronLeft className="h-6 w-6 text-[#00418d]" />
+          <ChevronLeft aria-hidden="true" />
         </button>
-        <button
-          onClick={nextSlide}
-          className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-md z-10"
-          aria-label="Next slide"
-        >
-          <ChevronRight className="h-6 w-6 text-[#00418d]" />
-        </button>
-
-        {/* Indicators */}
-        <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-10">
-          {slides.map((_, index) => (
+        <div className="flex">
+          {slides.map((slide, index) => (
             <button
-              key={index}
+              key={slide.image}
+              type="button"
               onClick={() => setCurrentSlide(index)}
-              className={`w-2.5 h-2.5 rounded-full transition-all ${
-                index === currentSlide ? "bg-[#f73e5d] w-8" : "bg-white/70"
-              }`}
               aria-label={`Go to slide ${index + 1}`}
-            />
+              aria-current={index === currentSlide ? "true" : undefined}
+              className="grid h-11 w-10 place-items-center rounded-full focus-visible:outline-[#00418d]"
+            >
+              <span
+                className={`h-2.5 rounded-full motion-safe:transition-[width,background-color] ${
+                  index === currentSlide ? "w-8 bg-[#f73e5d]" : "w-2.5 bg-[#335f92]"
+                }`}
+              />
+            </button>
           ))}
         </div>
+        <button
+          type="button"
+          onClick={() => moveBy(1)}
+          className={`${arrowClass} md:right-5`}
+          aria-label="Next slide"
+        >
+          <ChevronRight aria-hidden="true" />
+        </button>
       </div>
-    </div>
+    </section>
   );
 }

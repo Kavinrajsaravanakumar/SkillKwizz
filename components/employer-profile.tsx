@@ -1,23 +1,22 @@
 import { Edit } from "lucide-react";
-import Image from "next/image";
+
+const employerName = "Robert Jane";
+const initials = employerName.split(" ").map((part) => part[0]).join("");
 
 export default function EmployerProfile() {
   return (
     <div className="text-white">
       <div className="flex flex-col md:flex-row items-center md:items-start gap-8 bg-white/10 rounded-lg p-6">
-        <div className="w-40 h-40 rounded-full overflow-hidden bg-gradient-to-b from-gray-300 to-gray-400 flex-shrink-0">
-          <Image
-            src="/images/profile-pic.png"
-            alt="Profile"
-            width={160}
-            height={160}
-            className="w-full h-full object-cover"
-          />
+        <div
+          aria-hidden="true"
+          className="grid place-items-center w-40 h-40 rounded-full overflow-hidden bg-gradient-to-b from-gray-300 to-gray-400 flex-shrink-0 text-5xl font-semibold text-[#050e2d]"
+        >
+          {initials}
         </div>
 
         <div className="flex-1">
           <div className="flex justify-between items-start">
-            <h1 className="text-4xl font-bold mb-2">Robert Jane</h1>
+            <h1 className="text-4xl font-bold mb-2">{employerName}</h1>
             <button className="text-white hover:text-blue-200">
               <Edit className="w-6 h-6" />
             </button>

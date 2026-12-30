@@ -4,8 +4,15 @@ import { useState, useEffect, useRef } from "react";
 import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 
-// Testimonial data
-const testimonials = [
+interface Testimonial {
+  id: number;
+  name: string;
+  title: string;
+  quote: string;
+  image: string;
+}
+
+const testimonials: Testimonial[] = [
   {
     id: 1,
     name: "Jennifer Cooper",
@@ -50,11 +57,11 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [visibleTestimonials, setVisibleTestimonials] = useState([]);
-  const intervalRef = useRef(null);
+  const [visibleTestimonials, setVisibleTestimonials] = useState<Testimonial[]>([]);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // Function to get visible testimonials based on active index
-  const updateVisibleTestimonials = (index) => {
+  const updateVisibleTestimonials = (index: number) => {
     const totalTestimonials = testimonials.length;
 
     // Calculate previous, current and next indices with wrapping
@@ -116,7 +123,7 @@ export default function TestimonialsSection() {
     }
   };
 
-  const goToSlide = (index) => {
+  const goToSlide = (index: number) => {
     setActiveIndex(index);
 
     // Reset interval timer when manually navigating
@@ -154,16 +161,16 @@ export default function TestimonialsSection() {
           </button>
 
           {/* Testimonial carousel */}
-          <div className="flex justify-center items-center gap-4 mb-8 overflow-hidden px-4 h-[400px] md:h-[350px]">
+          <div className="flex justify-center items-center gap-4 mb-8 overflow-hidden md:px-4 max-md:min-h-[400px] md:h-[350px]">
             {visibleTestimonials.map((testimonial, index) => (
               <div
                 key={testimonial.id}
                 className={`
-                  bg-[#00418d] rounded-lg text-white transition-all duration-500 flex flex-col justify-start
+                  bg-[#00418d] rounded-lg text-white transition-all duration-500 flex-col justify-start
                   ${
                     index === 1
-                      ? "w-full md:w-[50%] h-[350px] p-6 z-20 shadow-lg"
-                      : "w-0 md:w-[25%] h-[250px] p-3 opacity-70 z-10 shadow-md"
+                      ? "flex w-full md:w-[50%] max-md:min-h-[350px] md:h-[350px] p-6 z-20 shadow-lg"
+                      : "hidden md:flex md:w-[25%] h-[250px] p-3 opacity-70 z-10 shadow-md"
                   }
                 `}
               >

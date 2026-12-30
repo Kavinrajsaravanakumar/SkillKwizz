@@ -87,8 +87,8 @@ function ServicesContent({
       {/* Background pattern */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <Image
-          src="/images/background.png"
-          alt="Background"
+          src="/images/servicespage/services-bg.png"
+          alt=""
           fill
           priority
           className="object-cover opacity-100"

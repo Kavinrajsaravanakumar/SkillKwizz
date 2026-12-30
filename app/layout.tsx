@@ -24,7 +24,7 @@ export default function RootLayout({
       <body className={inter.className}>
         <div className="flex min-h-screen flex-col">
           <SiteHeader />
-          <main className="flex-grow">{children}</main>
+          <main className="min-h-screen flex-grow">{children}</main>
           <SiteFooter />
         </div>
       </body>

@@ -58,9 +58,14 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-white">
+      {/* Reserve the fixed nav's 2.5rem logo row and 3rem of vertical padding. */}
+      <div className="pt-[5.5rem]">
+        <LetterCarousel />
+      </div>
+
       {/* Main container with relative positioning */}
       <div className="relative">
-        {/* Video Section at the top */}
+        {/* Video Section */}
         <section
           ref={heroRef}
           className="relative w-full h-[80vh] text-white overflow-hidden"
@@ -130,17 +135,12 @@ export default function HomePage() {
 
         {/* SkillKwiz Tag - Positioned below the call center image */}
         <div className="relative mt-[65vh]" style={{ zIndex: 3 }}>
-          <div className="bg-[#f6c648] text-[#00418d] py-4 px-6 inline-block transform skew-x-12 -ml-4">
+          <div className="bg-[#f6c648] text-[#00418d] py-4 px-6 inline-block max-w-full transform skew-x-12 -ml-4">
             <div className="transform -skew-x-12">
               <h2 className="text-xl font-bold">
                 SkillKwiz – Verified Skills, Simplified Hiring
               </h2>
             </div>
-          </div>
-
-          {/* Letter Carousel - Added right after the SkillKwiz tag */}
-          <div className="mt-8 mb-12">
-            <LetterCarousel />
           </div>
         </div>
       </div>

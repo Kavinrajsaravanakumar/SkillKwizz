@@ -33,7 +33,7 @@ export default function BlogPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="w-full bg-white py-12">
+      <section className="w-full bg-white pt-28 pb-12">
         <div className="max-w-7xl mx-auto px-6">
           <div className="mb-16">
             <h2 className="text-3xl font-bold text-center mb-4">
