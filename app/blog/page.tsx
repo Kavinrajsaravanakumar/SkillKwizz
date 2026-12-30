@@ -15,16 +15,19 @@ export default function BlogPage() {
       img: "/images/blogpage/1.png",
       title: "The Importance of Upskilling in Today's Job Market",
       subtitle: "Why Upskilling Matters in 2025",
+      download: "/downloads/upskilling-guide.pdf",
     },
     {
       img: "/images/blogpage/2.png",
       title: "How Gamified Learning Enhances Skill Retention",
       subtitle: "The Psychology Behind Gamification",
+      download: "/downloads/gamification-guide.pdf",
     },
     {
       img: "/images/blogpage/3.png",
       title: "Soft Skills vs. Hard Skills: What Matters More?",
       subtitle: "The Difference Between Soft and Hard Skills",
+      download: "/downloads/soft-skills-vs-hard-skills.pdf",
     },
   ];
   return (
@@ -67,9 +70,14 @@ export default function BlogPage() {
                     />
                   </div>
                   <h3 className="text-lg font-bold mb-1">{post.title}</h3>
-                  <p className="text-sm text-[#00418d] font-medium">
+                  <a
+                    href={post.download}
+                    download
+                    className="self-start text-sm text-[#00418d] font-medium hover:underline focus-visible:underline"
+                  >
                     {post.subtitle}
-                  </p>
+                    <span className="sr-only"> (Download PDF)</span>
+                  </a>
                 </div>
               ))}
             </div>

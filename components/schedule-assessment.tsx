@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { Info, Calendar, Clock } from "lucide-react";
 
 export default function ScheduleAssessment() {
@@ -267,9 +268,25 @@ export default function ScheduleAssessment() {
 
         {/* Submit Button */}
         <div className="flex justify-center mt-8">
-          <button className="px-20 py-2 rounded bg-gradient-to-r from-[#4ECDC4] to-[#2d8a84] text-white hover:opacity-90">
-            Submit
-          </button>
+          <Dialog.Root>
+            <Dialog.Trigger className="px-20 py-2 rounded bg-gradient-to-r from-[#4ECDC4] to-[#2d8a84] text-white hover:opacity-90">
+              Submit
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/60" />
+              <Dialog.Content className="fixed top-1/2 left-1/2 z-[61] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg bg-white p-8 text-center shadow-xl">
+                <Dialog.Title className="text-3xl font-semibold text-[#00418d]">
+                  Thank You!
+                </Dialog.Title>
+                <Dialog.Description className="mt-3 text-gray-700">
+                  Your assessment request has been submitted successfully.
+                </Dialog.Description>
+                <Dialog.Close className="mt-6 rounded-md bg-[#00418d] px-8 py-2 font-medium text-white hover:bg-[#042578] focus-visible:outline-offset-4">
+                  Close
+                </Dialog.Close>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
         </div>
       </div>
     </div>

@@ -212,25 +212,25 @@ export default function EmployerCandidateList() {
         <div className="col-span-3 space-y-4">
           {candidates.map((candidate) => (
             <div key={candidate.id} className="bg-[#4a63b3]/80 rounded-lg p-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col items-center justify-between gap-3 md:flex-row md:gap-0">
                 <div className="flex items-center">
                   <div
-                    className={`w-12 h-12 rounded-full ${candidate.color} flex items-center justify-center text-white text-2xl font-bold mr-4`}
+                    className={`w-12 h-12 shrink-0 rounded-full ${candidate.color} flex items-center justify-center text-white text-2xl font-bold mr-2 md:mr-4`}
                   >
                     {candidate.initial}
                   </div>
                   <div>
                     <h3 className="text-xl font-medium">{candidate.name}</h3>
                     <p className="text-gray-300">{candidate.company}</p>
-                    <div className="flex items-center mt-1">
+                    <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-0 mt-1">
                       <p className="text-sm">
                         Skills: {candidate.skills.join(", ")}
                       </p>
-                      <div className="mx-4 h-4 border-l border-gray-400"></div>
+                      <div className="hidden md:block mx-4 h-4 border-l border-gray-400"></div>
                       <p className="text-sm">
                         Percentile Score: {candidate.percentile}
                       </p>
-                      <div className="mx-4 h-4 border-l border-gray-400"></div>
+                      <div className="hidden md:block mx-4 h-4 border-l border-gray-400"></div>
                       <div className="flex items-center">
                         <MapPin className="w-4 h-4 mr-1" />
                         <p className="text-sm">{candidate.location}</p>
@@ -238,9 +238,13 @@ export default function EmployerCandidateList() {
                     </div>
                   </div>
                 </div>
-                <button className="bg-[#00bcd4] text-white px-4 py-2 rounded-lg hover:bg-[#00a5bb]">
+                <a
+                  href="/downloads/sample-assessment-report.pdf"
+                  download="SkillKwiz-Assessment-Report.pdf"
+                  className="bg-[#00bcd4] text-white text-center px-4 py-2 rounded-lg hover:bg-[#00a5bb]"
+                >
                   View Report
-                </button>
+                </a>
               </div>
             </div>
           ))}

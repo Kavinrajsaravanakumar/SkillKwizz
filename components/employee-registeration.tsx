@@ -4,10 +4,12 @@ import { useState } from "react";
 import { Upload } from "lucide-react";
 
 interface EmployeeRegistrationProps {
+  initialEmail?: string;
   onNext: () => void;
 }
 
 export default function EmployeeRegistration({
+  initialEmail,
   onNext,
 }: EmployeeRegistrationProps) {
   const [emailOtpSent, setEmailOtpSent] = useState(false);
@@ -43,6 +45,7 @@ export default function EmployeeRegistration({
           <div className="flex">
             <input
               type="email"
+              defaultValue={initialEmail}
               placeholder="Enter Email"
               className="flex-1 bg-[#333333] rounded-l px-4 py-3 text-white placeholder-gray-400 focus:outline-none"
             />

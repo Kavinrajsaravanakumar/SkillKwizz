@@ -2,7 +2,6 @@
 
 import { Suspense, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import LoginForm from "@/components/login-form";
@@ -23,16 +22,29 @@ export default function ServicesPage() {
 }
 
 function ServicesFlow() {
-  const signup = useSearchParams().get("signup");
-  return <ServicesContent key={signup} signup={signup} />;
+  const params = useSearchParams();
+  const signup = params.get("signup");
+  const initialRole = params.get("role") === "employer" ? "employer" : "employee";
+  return (
+    <ServicesContent
+      key={`${signup}-${initialRole}`}
+      signup={signup}
+      initialRole={initialRole}
+    />
+  );
 }
 
-function ServicesContent({ signup }: { signup: string | null }) {
-  const [loginRole, setLoginRole] = useState<"employer" | "employee" | null>(
-    null
+function ServicesContent({
+  signup,
+  initialRole,
+}: {
+  signup: string | null;
+  initialRole: "employee" | "employer";
+}) {
+  const [userType, setUserType] = useState<"employer" | "employee" | null>(
+    signup === "employee" || signup === "employer" ? signup : null
   );
-  const userType =
-    signup === "employee" || signup === "employer" ? signup : loginRole;
+  const [registrationEmail, setRegistrationEmail] = useState("");
 
   // Registration success states
   const [employeeRegistrationSuccess, setEmployeeRegistrationSuccess] =
@@ -87,24 +99,14 @@ function ServicesContent({ signup }: { signup: string | null }) {
         <div className="container mx-auto px-4 max-w-5xl">
           {!userType ? (
             <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-8 backdrop-blur-sm max-w-md mx-auto">
-              {signup === "true" ? (
-                <div className="text-center text-white">
-                  <h1 className="text-3xl font-semibold mb-6">Sign Up</h1>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    {(["employee", "employer"] as const).map((role) => (
-                      <Link
-                        key={role}
-                        href={`/services?signup=${role}`}
-                        className="rounded-md bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 font-medium hover:brightness-110 focus-visible:ring-2 focus-visible:ring-white"
-                      >
-                        {role === "employee" ? "Employee" : "Employer"}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <LoginForm onLogin={setLoginRole} />
-              )}
+              <LoginForm
+                isSignup={signup === "true"}
+                initialRole={initialRole}
+                onContinue={(role, email) => {
+                  setRegistrationEmail(email);
+                  setUserType(role);
+                }}
+              />
             </div>
           ) : (
             // Logged in content
@@ -131,6 +133,7 @@ function ServicesContent({ signup }: { signup: string | null }) {
                     />
                   ) : employeeScreen === "registration" ? (
                     <EmployeeRegistration
+                      initialEmail={registrationEmail}
                       onNext={handleEmployeeRegistrationComplete}
                     />
                   ) : (
@@ -152,6 +155,7 @@ function ServicesContent({ signup }: { signup: string | null }) {
                   ) : employerScreen === "registration" ? (
                     <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-8 backdrop-blur-sm">
                       <EmployerRegistration
+                        initialEmail={registrationEmail}
                         onSubmit={handleEmployerRegistrationComplete}
                       />
                     </div>

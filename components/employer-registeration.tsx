@@ -3,10 +3,12 @@
 import { useState } from "react";
 
 interface EmployerRegistrationProps {
+  initialEmail?: string;
   onSubmit: () => void;
 }
 
 export default function EmployerRegistration({
+  initialEmail,
   onSubmit,
 }: EmployerRegistrationProps) {
   const [emailOtpSent, setEmailOtpSent] = useState(false);
@@ -53,6 +55,7 @@ export default function EmployerRegistration({
           <div className="flex">
             <input
               type="email"
+              defaultValue={initialEmail}
               placeholder="Enter Email"
               className="flex-1 bg-[#333333] rounded-l px-4 py-3 text-white placeholder-gray-400 focus:outline-none"
             />
