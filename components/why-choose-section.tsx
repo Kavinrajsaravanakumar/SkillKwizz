@@ -5,42 +5,13 @@ export default function WhyChooseSection() {
     "w-full min-h-[350px] bg-white rounded-lg p-6 md:px-4 lg:px-6 text-black shadow-lg motion-safe:transition-transform duration-500 ease-out motion-safe:hover:-translate-y-2 motion-safe:hover:rotate-0";
 
   return (
-    <section className="py-16 text-white relative">
-      {/* Main container with blue background in the middle and white sides */}
-      <div className="absolute inset-0 flex overflow-hidden pointer-events-none">
-        {/* Middle section with blue backgrounds */}
-        <div className="w-[100%] relative">
-          {/* Top blue background */}
-          <div className="absolute top-0 left-0 right-0 h-[40%]">
-            <img
-              src="/images/homepage/why_choose_banner_2.png"
-              alt=""
-              className="w-full h-full object-cover"
-              aria-hidden="true"
-            />
-          </div>
-
-          {/* Bottom blue background with globe */}
-          <div className="absolute bottom-0 left-0 right-0 h-[40%]">
-            <img
-              src="/images/homepage/why_choose_banner_2.png"
-              alt=""
-              className="w-full h-full object-cover"
-              aria-hidden="true"
-            />
-
-            {/* Globe animation on bottom background */}
-            <div className="absolute inset-0 flex justify-center items-center opacity-60">
-              <img
-                src="/images/homepage/home_globe.gif"
-                alt=""
-                className="w-full max-w-2xl"
-                aria-hidden="true"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+    <section className="relative bg-[#000c2a] py-16 text-white">
+      <img
+        src="/images/homepage/why_choose_banner_2.png"
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover"
+        aria-hidden="true"
+      />
 
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         <h2 className="text-3xl font-bold text-center mb-2">
@@ -58,7 +29,7 @@ export default function WhyChooseSection() {
         </p>
 
         {/* Reserve space for the tilted edges and allow longer text to grow. */}
-        <div className="grid auto-rows-fr justify-center grid-cols-[minmax(0,20rem)] md:grid-cols-[repeat(3,minmax(0,16rem))] gap-6 lg:gap-12 py-4">
+        <div className="grid auto-rows-fr justify-center grid-cols-[minmax(0,20rem)] md:grid-cols-[repeat(3,minmax(0,16rem))] gap-6 lg:gap-12 pt-4 pb-12 md:pb-16">
           {/* Skill Library Card - Tilted Left */}
           <div className={`${cardClass} md:-rotate-2 lg:-rotate-[5deg]`}>
             <div className="flex justify-center mb-4">
@@ -129,7 +100,15 @@ export default function WhyChooseSection() {
           </div>
         </div>
 
-        <div className="text-center mt-32 md:mt-24 relative z-20">
+        <div className="relative isolate pt-24 md:pt-20 text-center">
+          <div className="pointer-events-none absolute inset-x-0 -bottom-16 top-0 -z-10 flex items-center justify-center overflow-hidden">
+            <img
+              src="/images/homepage/home_globe.gif"
+              alt=""
+              className="w-full max-w-2xl opacity-60"
+              aria-hidden="true"
+            />
+          </div>
           <h3 className="text-2xl font-bold mb-4">
             Join the Talent Revolution
           </h3>

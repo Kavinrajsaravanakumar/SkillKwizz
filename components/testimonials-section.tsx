@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 
@@ -57,83 +57,30 @@ const testimonials: Testimonial[] = [
 
 export default function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [visibleTestimonials, setVisibleTestimonials] = useState<Testimonial[]>([]);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  // Function to get visible testimonials based on active index
-  const updateVisibleTestimonials = (index: number) => {
-    const totalTestimonials = testimonials.length;
-
-    // Calculate previous, current and next indices with wrapping
-    const prevIndex = (index - 1 + totalTestimonials) % totalTestimonials;
-    const nextIndex = (index + 1) % totalTestimonials;
-
-    setVisibleTestimonials([
-      testimonials[prevIndex],
-      testimonials[index],
-      testimonials[nextIndex],
-    ]);
+  const moveBy = (step: number) => {
+    setActiveIndex((index) => (index + step + testimonials.length) % testimonials.length);
   };
 
-  // Initialize visible testimonials
   useEffect(() => {
-    updateVisibleTestimonials(activeIndex);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
 
-    // Auto-rotate testimonials
-    intervalRef.current = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % testimonials.length);
-    }, 5000);
-
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
+    function schedule() {
+      window.clearTimeout(timer);
+      if (!motion.matches && !document.hidden) {
+        timer = window.setTimeout(() => moveBy(1), 5000);
       }
+    }
+
+    schedule();
+    motion.addEventListener("change", schedule);
+    document.addEventListener("visibilitychange", schedule);
+    return () => {
+      window.clearTimeout(timer);
+      motion.removeEventListener("change", schedule);
+      document.removeEventListener("visibilitychange", schedule);
     };
-  }, []);
-
-  // Update visible testimonials when active index changes
-  useEffect(() => {
-    updateVisibleTestimonials(activeIndex);
   }, [activeIndex]);
-
-  // Handle navigation
-  const goToPrev = () => {
-    setActiveIndex(
-      (prev) => (prev - 1 + testimonials.length) % testimonials.length
-    );
-
-    // Reset interval timer when manually navigating
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = setInterval(() => {
-        setActiveIndex((prev) => (prev + 1) % testimonials.length);
-      }, 5000);
-    }
-  };
-
-  const goToNext = () => {
-    setActiveIndex((prev) => (prev + 1) % testimonials.length);
-
-    // Reset interval timer when manually navigating
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = setInterval(() => {
-        setActiveIndex((prev) => (prev + 1) % testimonials.length);
-      }, 5000);
-    }
-  };
-
-  const goToSlide = (index: number) => {
-    setActiveIndex(index);
-
-    // Reset interval timer when manually navigating
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = setInterval(() => {
-        setActiveIndex((prev) => (prev + 1) % testimonials.length);
-      }, 5000);
-    }
-  };
 
   return (
     <section className="py-16 bg-white">
@@ -145,83 +92,55 @@ export default function TestimonialsSection() {
         <div className="relative">
           {/* Navigation buttons */}
           <button
-            onClick={goToPrev}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-30 bg-white rounded-full p-2 shadow-md hover:bg-gray-100 focus:outline-none hidden md:block"
+            onClick={() => moveBy(-1)}
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-30 bg-white rounded-full p-2 shadow-md hover:bg-gray-100 focus-visible:outline-[#00418d] hidden md:block"
             aria-label="Previous testimonial"
           >
             <ChevronLeft className="w-6 h-6 text-[#00418d]" />
           </button>
 
           <button
-            onClick={goToNext}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-30 bg-white rounded-full p-2 shadow-md hover:bg-gray-100 focus:outline-none hidden md:block"
+            onClick={() => moveBy(1)}
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-30 bg-white rounded-full p-2 shadow-md hover:bg-gray-100 focus-visible:outline-[#00418d] hidden md:block"
             aria-label="Next testimonial"
           >
             <ChevronRight className="w-6 h-6 text-[#00418d]" />
           </button>
 
-          {/* Testimonial carousel */}
-          <div className="flex justify-center items-center gap-4 mb-8 overflow-hidden md:px-4 max-md:min-h-[400px] md:h-[350px]">
-            {visibleTestimonials.map((testimonial, index) => (
-              <div
-                key={testimonial.id}
-                className={`
-                  bg-[#00418d] rounded-lg text-white transition-all duration-500 flex-col justify-start
-                  ${
-                    index === 1
-                      ? "flex w-full md:w-[50%] max-md:min-h-[350px] md:h-[350px] p-6 z-20 shadow-lg"
-                      : "hidden md:flex md:w-[25%] h-[250px] p-3 opacity-70 z-10 shadow-md"
-                  }
-                `}
-              >
-                <div className="flex flex-col items-center mb-4">
-                  <div
-                    className={`rounded-full overflow-hidden mb-3 border-2 border-white
-                      ${index === 1 ? "w-20 h-20" : "w-12 h-12"}
-                    `}
-                  >
-                    <Image
-                      src={testimonial.image || "/placeholder.svg"}
-                      alt={testimonial.name}
-                      width={index === 1 ? 80 : 48}
-                      height={index === 1 ? 80 : 48}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <h3
-                    className={`font-bold ${
-                      index === 1 ? "text-lg" : "text-sm"
-                    }`}
-                  >
-                    {testimonial.name}
-                  </h3>
-                  <p
-                    className={`${
-                      index === 1 ? "text-sm" : "text-xs"
-                    } text-gray-200`}
-                  >
-                    {testimonial.title}
-                  </p>
-                  <div className="flex mt-2">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className={`fill-[#f6c648] text-[#f6c648] ${
-                          index === 1 ? "w-4 h-4" : "w-3 h-3"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
-                <p
-                  className={`text-center ${
-                    index === 1 ? "text-sm" : "text-xs"
-                  } ${index !== 1 ? "line-clamp-4" : ""}`}
+          {/* Each column stacks all quotes in one cell, so its tallest quote
+              sets the height even while other quotes are visible. */}
+          <div className="mb-8 grid items-center gap-4 md:grid-cols-[1fr_2fr_1fr] md:px-8">
+            {[-1, 0, 1].map((offset) => {
+              const preview = offset !== 0;
+              const selected = (activeIndex + offset + testimonials.length) % testimonials.length;
+
+              return (
+                <div
+                  key={offset}
+                  aria-hidden={preview}
+                  className={preview ? "hidden md:grid" : "grid"}
                 >
-                  "{testimonial.quote}"
-                </p>
-              </div>
-            ))}
+                  {testimonials.map((testimonial, index) => {
+                    const distance = (index - selected + testimonials.length) % testimonials.length;
+                    const position = distance === 0
+                      ? "translate-x-0 opacity-100"
+                      : distance <= testimonials.length / 2
+                        ? "translate-x-3 opacity-0"
+                        : "-translate-x-3 opacity-0";
+
+                    return (
+                      <div
+                        key={testimonial.id}
+                        aria-hidden={index !== selected}
+                        className={`pointer-events-none col-start-1 row-start-1 motion-safe:transition-[transform,opacity] motion-safe:duration-500 motion-safe:ease-in-out ${position}`}
+                      >
+                        <TestimonialCard testimonial={testimonial} preview={preview} />
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })}
           </div>
 
           {/* Pagination dots */}
@@ -229,8 +148,9 @@ export default function TestimonialsSection() {
             {testimonials.map((_, index) => (
               <button
                 key={index}
-                onClick={() => goToSlide(index)}
-                className={`w-3 h-3 rounded-full transition-colors ${
+                onClick={() => setActiveIndex(index)}
+                aria-current={index === activeIndex ? "true" : undefined}
+                className={`w-3 h-3 rounded-full motion-safe:transition-colors ${
                   index === activeIndex ? "bg-[#00418d]" : "bg-gray-300"
                 }`}
                 aria-label={`Go to testimonial ${index + 1}`}
@@ -240,5 +160,36 @@ export default function TestimonialsSection() {
         </div>
       </div>
     </section>
+  );
+}
+
+function TestimonialCard({ testimonial, preview }: { testimonial: Testimonial; preview: boolean }) {
+  const size = preview ? 48 : 80;
+
+  return (
+    <div
+      className={`flex h-full flex-col items-center rounded-lg bg-[#00418d] text-center text-white ${
+        preview ? "min-h-[250px] p-3 opacity-70 shadow-md" : "min-h-[350px] p-6 shadow-lg"
+      }`}
+    >
+      <Image
+        src={testimonial.image}
+        alt={testimonial.name}
+        width={size}
+        height={size}
+        className={`mb-3 rounded-full border-2 border-white object-cover ${preview ? "h-12 w-12" : "h-20 w-20"}`}
+      />
+      <h3 className={`font-bold ${preview ? "text-sm" : "text-lg"}`}>{testimonial.name}</h3>
+      <p className={`text-gray-200 ${preview ? "text-xs" : "text-sm"}`}>{testimonial.title}</p>
+      <div className="mb-4 mt-2 flex">
+        {Array.from({ length: 5 }, (_, i) => (
+          <Star
+            key={i}
+            className={`fill-[#f6c648] text-[#f6c648] ${preview ? "h-3 w-3" : "h-4 w-4"}`}
+          />
+        ))}
+      </div>
+      <p className={preview ? "text-xs" : "text-sm"}>"{testimonial.quote}"</p>
+    </div>
   );
 }
