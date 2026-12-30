@@ -1,3 +1,8 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+
 let userConfig = undefined;
 try {
   // try to import ESM first
@@ -13,6 +18,7 @@ try {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  outputFileTracingRoot: projectRoot,
   eslint: {
     ignoreDuringBuilds: true,
   },

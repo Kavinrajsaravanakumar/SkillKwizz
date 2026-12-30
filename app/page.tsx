@@ -62,8 +62,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Keep the overlap proportional to the image, independent of viewport height. */}
-        <div className="relative z-10 -mt-[8vw]">
+        <section className="relative bg-white py-6 md:py-10">
           <Image
             src="/images/homepage/call-center.png"
             alt="Call center agents with headsets"
@@ -74,7 +73,7 @@ export default function HomePage() {
           <h2 className="absolute left-0 top-[55%] w-fit max-w-[52%] -translate-y-1/2 bg-[#f6c648] py-2 pl-4 pr-6 text-sm font-bold text-[#00418d] [clip-path:polygon(0_0,calc(100%_-_1rem)_0,100%_100%,0_100%)] sm:py-4 sm:pl-8 sm:pr-10 sm:text-xl md:top-1/2 md:min-w-[40%] md:text-center">
             SkillKwiz – Verified Skills, Simplified Hiring
           </h2>
-        </div>
+        </section>
       </div>
 
       {/* Rest of the content */}
